@@ -1,31 +1,53 @@
-version: '3'
+name: jovinka
 
 services:
-  payload:
-    image: node:18-alpine
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: school_builder_2
+      POSTGRES_USER: jovinka
+      POSTGRES_PASSWORD: jovinka_dev_only
     ports:
-      - '3000:3000'
+      - "127.0.0.1:5434:5432"
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
-    depends_on:
-      - mongo
-    env_file:
-      - .env
+      - jovinka_postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jovinka -d school_builder_2"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
-  mongo:
-    image: mongo:latest
+  app:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
+      - "3001:3000"
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://jovinka:jovinka_dev_only@db:5432/school_builder_2
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Set PAYLOAD_SECRET in your local .env}
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3001
+      CRON_SECRET: ${CRON_SECRET:?Set CRON_SECRET in your local .env}
+      PREVIEW_SECRET: ${PREVIEW_SECRET:?Set PREVIEW_SECRET in your local .env}
+      NODE_OPTIONS: --no-deprecation
+      PNPM_HOME: /pnpm
+      PATH: /pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      - .:/app
+      - jovinka_node_modules:/app/node_modules
+      - jovinka_pnpm_store:/pnpm/store
+    command:
+      - sh
+      - -c
+      - corepack enable && pnpm config set store-dir /pnpm/store && pnpm install --frozen-lockfile && pnpm dev --hostname 0.0.0.0
 
 volumes:
-  data:
-  node_modules:
+  jovinka_postgres18_data:
+  jovinka_node_modules:
+  jovinka_pnpm_store:

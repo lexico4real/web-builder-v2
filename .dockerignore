@@ -1,0 +1,17 @@
+.git
+.gitignore
+.next
+node_modules
+.pnpm-store
+coverage
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.dump
+*.sql
+*.log
+.DS_Store
+implementation-backups
+.implementation-backups
