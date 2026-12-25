@@ -39,8 +39,8 @@ export default buildConfig({
 
     components: {
       graphics: {
-        Logo: '@/components/payload/Logo',
-        Icon: '@/components/payload/Icon',
+        Logo: '@/components/Payload/Logo',
+        Icon: '@/components/Payload/Icon',
       },
 
       beforeLogin: ['@/components/BeforeLogin'],

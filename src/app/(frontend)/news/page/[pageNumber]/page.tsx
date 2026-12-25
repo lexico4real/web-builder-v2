@@ -8,6 +8,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
 import { notFound } from 'next/navigation'
+import { getSchoolSettings } from '@/utilities/school/getSchoolSettings'
 
 export const revalidate = 600
 
@@ -64,8 +65,11 @@ export default async function Page({ params: paramsPromise }: Args) {
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { pageNumber } = await paramsPromise
+  const schoolSettings = await getSchoolSettings()
+
   return {
-    title: `Jovinka Inc Website Template News Page ${pageNumber || ''}`,
+    title: `News Page ${pageNumber}`,
+    description: `News and updates from ${schoolSettings.schoolName}.`,
   }
 }
 

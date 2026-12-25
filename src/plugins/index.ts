@@ -14,8 +14,16 @@ import { isEditorRole } from '@/access/roles'
 import { Page, News } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
-const generateTitle: GenerateTitle<News | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Jovinka Inc Website Template` : 'Jovinka Inc Website Template'
+const generateTitle: GenerateTitle<News | Page> = async ({ doc, req }) => {
+  const schoolSettings = await req.payload.findGlobal({
+    slug: 'school-settings',
+  })
+
+  const schoolName = schoolSettings.shortName || schoolSettings.schoolName
+
+  return doc?.title
+    ? `${doc.title} | ${schoolName}`
+    : schoolSettings.schoolName
 }
 
 const generateURL: GenerateURL<News | Page> = ({ doc }) => {

@@ -80,7 +80,11 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: favicon,
     },
 
-    openGraph: mergeOpenGraph(),
+    openGraph: mergeOpenGraph({
+      siteName: schoolSettings.schoolName,
+      title: schoolSettings.schoolName,
+      description: schoolSettings.description || '',
+    }),
 
     twitter: {
       card: 'summary_large_image',

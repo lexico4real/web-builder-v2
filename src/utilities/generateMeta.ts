@@ -4,11 +4,12 @@ import type { Media, Page, News, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { getSchoolSettings } from '@/utilities/school/getSchoolSettings'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
 
-  let url = serverUrl + '/website-template-OG.webp'
+  let url = ''
 
   if (image && typeof image === 'object' && 'url' in image) {
     const ogUrl = image.sizes?.og?.url
@@ -24,16 +25,19 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc } = args
 
+  const schoolSettings = await getSchoolSettings()
+  const schoolName = schoolSettings.shortName || schoolSettings.schoolName
   const ogImage = getImageURL(doc?.meta?.image)
 
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Jovinka Inc Website Template'
-    : 'Jovinka Inc Website Template'
+    ? `${doc.meta.title} | ${schoolName}`
+    : schoolSettings.schoolName
 
   return {
     description: doc?.meta?.description,
     openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
+      siteName: schoolSettings.schoolName,
+      description: doc?.meta?.description || schoolSettings.description || '',
       images: ogImage
         ? [
             {

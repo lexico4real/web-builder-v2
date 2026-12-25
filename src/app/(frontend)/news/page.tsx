@@ -7,6 +7,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
+import { getSchoolSettings } from '@/utilities/school/getSchoolSettings'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -56,8 +57,11 @@ export default async function Page() {
   )
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  const schoolSettings = await getSchoolSettings()
+
   return {
-    title: `Jovinka Inc Website Template News`,
+    title: 'News',
+    description: `Latest news and updates from ${schoolSettings.schoolName}.`,
   }
 }
