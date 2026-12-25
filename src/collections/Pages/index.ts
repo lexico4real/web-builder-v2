@@ -59,6 +59,7 @@ export const Pages: CollectionConfig<'pages'> = {
       url: ({ data, req }) =>
         generatePreviewPath({
           slug: data?.slug,
+          documentId: data?.id,
           collection: 'pages',
           req,
         }),
@@ -66,6 +67,7 @@ export const Pages: CollectionConfig<'pages'> = {
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
+        documentId: data?.id,
         collection: 'pages',
         req,
       }),

@@ -1,31 +1,47 @@
-import { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
-import { PayloadRequest, CollectionSlug } from 'payload'
+import type { PayloadRequest } from 'payload'
 
-const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
+import { createPreviewToken, type PreviewCollection } from './previewToken'
+
+const collectionPrefixMap: Record<PreviewCollection, string> = {
   news: '/news',
   pages: '',
 }
 
 type Props = {
-  collection: keyof typeof collectionPrefixMap
-  slug: string
+  collection: PreviewCollection
+  documentId?: unknown
+  slug?: string | null
   req: PayloadRequest
 }
 
-export const generatePreviewPath = ({ collection, slug }: Props) => {
-  if (slug === undefined || slug === null) {
+export const generatePreviewPath = ({
+  collection,
+  documentId,
+  slug,
+  req,
+}: Props): string | null => {
+  const user = req.user
+
+  if (!user || (typeof documentId !== 'string' && typeof documentId !== 'number') || !slug) {
     return null
   }
 
-  // Encode to support slugs with special characters
-  const encodedSlug = encodeURIComponent(slug)
+  const path =
+    collection === 'pages' && slug === 'home'
+      ? '/'
+      : `${collectionPrefixMap[collection]}/${encodeURIComponent(slug)}`
 
-  const encodedParams = new URLSearchParams({
-    path: `${collectionPrefixMap[collection]}/${encodedSlug}`,
-    previewSecret: process.env.PREVIEW_SECRET || '',
-  } satisfies PreviewSearchParams)
+  const token = createPreviewToken({
+    userId: String(user.id),
+    collection,
+    documentId: String(documentId),
+    slug,
+    path,
+  })
 
-  const url = `/next/preview?${encodedParams.toString()}`
+  const params = new URLSearchParams({
+    token,
+  })
 
-  return url
+  return `/next/preview?${params.toString()}`
 }

@@ -63,6 +63,7 @@ export const News: CollectionConfig<'news'> = {
       url: ({ data, req }) =>
         generatePreviewPath({
           slug: data?.slug,
+          documentId: data?.id,
           collection: 'news',
           req,
         }),
@@ -70,6 +71,7 @@ export const News: CollectionConfig<'news'> = {
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
+        documentId: data?.id,
         collection: 'news',
         req,
       }),

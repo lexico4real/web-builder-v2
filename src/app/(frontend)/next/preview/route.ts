@@ -5,56 +5,147 @@ import { draftMode } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { NextRequest } from 'next/server'
 
+import type { News, Page } from '@/payload-types'
+
 import configPromise from '@payload-config'
 
-export type PreviewSearchParams = {
-  path: string
-  previewSecret: string
+import { canPreviewNews, canPreviewPage, isSafePreviewPath } from '@/utilities/previewAuthorization'
+
+import { verifyPreviewToken } from '@/utilities/previewToken'
+
+const forbidden = async (
+  message = 'You are not allowed to preview this document.',
+): Promise<Response> => {
+  const draft = await draftMode()
+  draft.disable()
+
+  return new Response(message, { status: 403 })
 }
 
 export async function GET(req: NextRequest): Promise<Response> {
+  const { searchParams } = new URL(req.url)
+  const token = searchParams.get('token')
+
+  if (!token) {
+    return forbidden()
+  }
+
+  const tokenPayload = verifyPreviewToken(token)
+
+  if (!tokenPayload) {
+    return forbidden('The preview link is invalid or has expired.')
+  }
+
   const payload = await getPayload({ config: configPromise })
 
-  const { searchParams } = new URL(req.url)
-
-  const path = searchParams.get('path')
-  const previewSecret = searchParams.get('previewSecret')
-
-  if (previewSecret !== process.env.PREVIEW_SECRET) {
-    return new Response('You are not allowed to preview this page', { status: 403 })
-  }
-
-  if (!path) {
-    return new Response('Insufficient search params', { status: 404 })
-  }
-
-  if (!path.startsWith('/')) {
-    return new Response('This endpoint can only be used for relative previews', { status: 500 })
-  }
-
-  let user
+  // Authenticate the request.
+  let authenticatedUser
 
   try {
     const authResult = await payload.auth({
       req: req as unknown as PayloadRequest,
       headers: req.headers,
     })
-    user = authResult.user
+
+    authenticatedUser = authResult.user
   } catch (error) {
-    payload.logger.error({ err: error }, 'Error verifying token for live preview')
-    return new Response('You are not allowed to preview this page', { status: 403 })
+    payload.logger.error({ err: error }, 'Preview authentication failed')
+    return forbidden()
   }
 
+  if (!authenticatedUser || String(authenticatedUser.id) !== tokenPayload.userId) {
+    return forbidden()
+  }
+
+  // Retrieve the current user and role.
+  let currentUser
+
+  try {
+    currentUser = await payload.findByID({
+      collection: 'users',
+      id: authenticatedUser.id,
+      overrideAccess: true,
+    })
+  } catch (error) {
+    payload.logger.error({ err: error }, 'Could not retrieve preview user')
+    return forbidden()
+  }
+
+  const role = currentUser.role
+
+  // Retrieve the requested document.
+  let document: Page | News | null = null
+
+  try {
+    if (tokenPayload.collection === 'pages') {
+      document = await payload.findByID({
+        collection: 'pages',
+        id: tokenPayload.documentId,
+        draft: true,
+        overrideAccess: true,
+      })
+    } else {
+      document = await payload.findByID({
+        collection: 'news',
+        id: tokenPayload.documentId,
+        draft: true,
+        overrideAccess: true,
+      })
+    }
+  } catch (error) {
+    payload.logger.error({ err: error }, 'Could not retrieve preview document')
+    return forbidden()
+  }
+
+  // Validate document identity against the signed token.
+  if (
+    !document ||
+    String(document.id) !== tokenPayload.documentId ||
+    document.slug !== tokenPayload.slug
+  ) {
+    return forbidden()
+  }
+
+  // Validate the expected redirect destination.
+  const expectedPath =
+    tokenPayload.collection === 'news'
+      ? `/news/${encodeURIComponent(document.slug)}`
+      : document.slug === 'home'
+        ? '/'
+        : `/${encodeURIComponent(document.slug)}`
+
+  if (!isSafePreviewPath(tokenPayload.path, expectedPath)) {
+    return forbidden('Invalid preview destination.')
+  }
+
+  // Enforce collection-specific authorization.
+  if (tokenPayload.collection === 'pages') {
+    if (!canPreviewPage(role)) {
+      return forbidden()
+    }
+  } else {
+    const news = document as News
+
+    const authorIds = (news.authors ?? []).map((author) =>
+      typeof author === 'object' && author !== null ? String(author.id) : String(author),
+    )
+
+    if (
+      !canPreviewNews({
+        role,
+        workflowStatus: news.workflowStatus ?? 'draft',
+        documentStatus: news._status,
+        currentUserId: String(currentUser.id),
+        authorIds,
+      })
+    ) {
+      return forbidden()
+    }
+  }
+
+  // Enable draft mode and redirect to the validated destination.
   const draft = await draftMode()
-
-  if (!user) {
-    draft.disable()
-    return new Response('You are not allowed to preview this page', { status: 403 })
-  }
-
-  // You can add additional checks here to see if the user is allowed to preview this page
-
   draft.enable()
 
-  redirect(path)
+  redirect(expectedPath)
 }

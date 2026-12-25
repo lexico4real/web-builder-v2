@@ -34,7 +34,7 @@ services:
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Set PAYLOAD_SECRET in your local .env}
       NEXT_PUBLIC_SERVER_URL: http://localhost:3001
       CRON_SECRET: ${CRON_SECRET:?Set CRON_SECRET in your local .env}
-      PREVIEW_SECRET: ${PREVIEW_SECRET:?Set PREVIEW_SECRET in your local .env}
+      PREVIEW_TOKEN_SECRET: ${PREVIEW_TOKEN_SECRET:?Set PREVIEW_TOKEN_SECRET in your local .env}
       NODE_OPTIONS: --no-deprecation
       PNPM_HOME: /pnpm
       PATH: /pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
