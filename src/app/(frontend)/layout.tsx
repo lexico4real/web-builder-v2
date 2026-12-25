@@ -61,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
           schoolSettings.favicon.url,
           schoolSettings.favicon.updatedAt,
         )
-      : '/favicon.ico'
+      : '/school-template-icon.svg'
 
   return {
     metadataBase: new URL(getServerSideURL()),
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     description:
       schoolSettings.description ||
-      `${schoolSettings.schoolName} - ${schoolSettings.motto || 'Inspiring Excellence'}`,
+      `${schoolSettings.schoolName} - Official School Website`,
 
     icons: {
       icon: favicon,
@@ -88,7 +88,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
     twitter: {
       card: 'summary_large_image',
-      creator: '@payloadcms',
     },
   }
 }

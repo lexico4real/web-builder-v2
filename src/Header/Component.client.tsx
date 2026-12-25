@@ -4,7 +4,7 @@ import type { Header, SchoolSetting } from '@/payload-types'
 
 import { useHeaderTheme } from '@/providers/HeaderTheme'
 import { Media } from '@/components/Media'
-import { Logo } from '@/components/Logo/Logo'
+import { getSchoolInitials } from '@/utilities/school/getSchoolInitials'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect } from 'react'
@@ -43,7 +43,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, schoolSettings
               imgClassName="h-12 w-12 object-contain md:h-14 md:w-14"
             />
           ) : (
-            <Logo loading="eager" priority="high" className="h-10 w-auto invert dark:invert-0" />
+            <span
+              aria-hidden="true"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-school-primary text-sm font-bold text-white md:h-14 md:w-14"
+            >
+              {getSchoolInitials(schoolSettings.schoolName)}
+            </span>
           )}
 
           <div className="min-w-0">

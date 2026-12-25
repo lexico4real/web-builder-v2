@@ -2,8 +2,8 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import { getSchoolSettings } from '@/utilities/school/getSchoolSettings'
 
 import { CMSLink } from '@/components/Link'
-import { Logo } from '@/components/Logo/Logo'
 import { Media } from '@/components/Media'
+import { getSchoolInitials } from '@/utilities/school/getSchoolInitials'
 
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 
@@ -62,7 +62,12 @@ export async function Footer() {
                   imgClassName="h-14 w-14 object-contain"
                 />
               ) : (
-                <Logo className="h-10 w-auto invert" />
+                <span
+                  aria-hidden="true"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white"
+                >
+                  {getSchoolInitials(schoolSettings.schoolName)}
+                </span>
               )}
 
               <div>
