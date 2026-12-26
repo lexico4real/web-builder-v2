@@ -8,39 +8,46 @@ import RichText from '@/components/RichText'
 
 export const MediumImpactHero: React.FC<Page['hero']> = ({ links, media, richText }) => {
   return (
-    <div className="">
-      <div className="container mb-8">
-        {richText && <RichText className="mb-6" data={richText} enableGutter={false} />}
+    <section className="py-8 sm:py-10 lg:py-12">
+      <div className="container mb-8 sm:mb-10">
+        <div className="max-w-4xl">
+          {richText && (
+            <RichText
+              className="mb-6 [&_h1]:text-[clamp(2rem,5vw,3.75rem)] [&_h1]:leading-[1.1] [&_h1]:tracking-tight [&_h1]:break-words"
+              data={richText}
+              enableGutter={false}
+            />
+          )}
 
-        {Array.isArray(links) && links.length > 0 && (
-          <ul className="flex gap-4">
-            {links.map(({ link }, i) => {
-              return (
-                <li key={i}>
+          {Array.isArray(links) && links.length > 0 && (
+            <ul className="flex flex-wrap gap-3 sm:gap-4">
+              {links.map(({ link }, i) => (
+                <li key={i} className="max-w-full">
                   <CMSLink {...link} />
                 </li>
-              )
-            })}
-          </ul>
-        )}
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-      <div className="container ">
-        {media && typeof media === 'object' && (
-          <div>
+
+      {media && typeof media === 'object' && (
+        <div className="container">
+          <div className="overflow-hidden rounded-xl sm:rounded-2xl">
             <Media
-              className="-mx-4 md:-mx-8 2xl:-mx-16"
-              imgClassName=""
+              imgClassName="block aspect-[16/10] w-full object-cover sm:aspect-[16/9]"
               priority
               resource={media}
             />
-            {media?.caption && (
-              <div className="mt-3">
-                <RichText data={media.caption} enableGutter={false} />
-              </div>
-            )}
           </div>
-        )}
-      </div>
-    </div>
+
+          {media.caption && (
+            <div className="mt-3 text-sm sm:mt-4">
+              <RichText data={media.caption} enableGutter={false} />
+            </div>
+          )}
+        </div>
+      )}
+    </section>
   )
 }

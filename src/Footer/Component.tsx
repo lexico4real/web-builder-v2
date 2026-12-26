@@ -57,10 +57,7 @@ export async function Footer() {
               aria-label={`Go to ${schoolSettings.schoolName} homepage`}
             >
               {hasLogo ? (
-                <Media
-                  resource={schoolSettings.logo}
-                  imgClassName="h-14 w-14 object-contain"
-                />
+                <Media resource={schoolSettings.logo} imgClassName="h-14 w-14 object-contain" />
               ) : (
                 <span
                   aria-hidden="true"
@@ -70,23 +67,17 @@ export async function Footer() {
                 </span>
               )}
 
-              <div>
-                <p className="font-bold">
-                  {schoolSettings.schoolName}
-                </p>
+              <div className="min-w-0">
+                <p className="break-words font-bold">{schoolSettings.schoolName}</p>
 
                 {schoolSettings.motto && (
-                  <p className="mt-1 text-sm text-white/70">
-                    {schoolSettings.motto}
-                  </p>
+                  <p className="mt-1 break-words text-sm text-white/70">{schoolSettings.motto}</p>
                 )}
               </div>
             </Link>
 
             {schoolSettings.description && (
-              <p className="mt-5 text-sm leading-6 text-white/70">
-                {schoolSettings.description}
-              </p>
+              <p className="mt-5 text-sm leading-6 text-white/70">{schoolSettings.description}</p>
             )}
           </div>
 
@@ -95,9 +86,7 @@ export async function Footer() {
             <h3 className="text-lg font-semibold">Contact Us</h3>
 
             <div className="mt-4 space-y-3 text-sm text-white/70">
-              {schoolSettings.address && (
-                <p>{schoolSettings.address}</p>
-              )}
+              {schoolSettings.address && <p>{schoolSettings.address}</p>}
 
               {schoolSettings.email && (
                 <a
