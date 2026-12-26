@@ -30,6 +30,11 @@ export const PrincipalMessage: Block = {
       name: 'message',
       type: 'richText',
       required: true,
+      admin: {
+        description:
+          'Write a welcoming message from the school principal. ' +
+          'Share the school vision, educational philosophy and commitment to students.',
+      },
       editor: lexicalEditor({
         features: ({ rootFeatures }) => [
           ...rootFeatures,
@@ -43,6 +48,9 @@ export const PrincipalMessage: Block = {
       type: 'text',
       required: true,
       label: 'Principal Name',
+      admin: {
+        description: 'Enter the full name of the current school principal.',
+      },
     },
     {
       name: 'title',
@@ -57,6 +65,9 @@ export const PrincipalMessage: Block = {
       relationTo: 'media',
       required: true,
       label: 'Principal Photograph',
+      admin: {
+        description: 'Upload a clear, professional photograph of the principal.',
+      },
     },
   ],
 }

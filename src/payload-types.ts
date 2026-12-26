@@ -213,6 +213,9 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
+  /**
+   * Build your school page by adding and arranging sections. Choose sections such as School Introduction, Programs, Facilities, Gallery and Testimonials. You can reorder sections to control how they appear on the website.
+   */
   layout: (
     | CallToActionBlock
     | ContentBlock
@@ -551,6 +554,9 @@ export interface CallToActionBlock {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
+  /**
+   * Add one or more columns of formatted text. Choose the width of each column and optionally attach a link.
+   */
   columns?:
     | {
         size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
@@ -879,6 +885,9 @@ export interface Form {
  * via the `definition` "StatisticsBlock".
  */
 export interface StatisticsBlock {
+  /**
+   * Add measurable school achievements and highlights. Examples include years of experience, student numbers and success rates.
+   */
   items: {
     /**
      * Examples: 25+, 1,200+, 98%
@@ -900,8 +909,17 @@ export interface StatisticsBlock {
  */
 export interface SchoolIntroductionBlock {
   eyebrow?: string | null;
+  /**
+   * Enter the main heading introducing your school.
+   */
   title: string;
+  /**
+   * Introduce your school, its educational approach and what makes it distinctive.
+   */
   description: string;
+  /**
+   * Upload a high-quality photograph representing your school or campus.
+   */
   image: number | Media;
   enableLink?: boolean | null;
   link?: {
@@ -1022,6 +1040,9 @@ export interface FeaturesBlock {
   eyebrow?: string | null;
   title: string;
   description?: string | null;
+  /**
+   * Add the key benefits and strengths of your school. Each item appears as a feature card with an icon, title and description.
+   */
   features: {
     title: string;
     description: string;
@@ -1039,6 +1060,9 @@ export interface FeaturesBlock {
 export interface PrincipalMessageBlock {
   eyebrow?: string | null;
   heading: string;
+  /**
+   * Write a welcoming message from the school principal. Share the school vision, educational philosophy and commitment to students.
+   */
   message: {
     root: {
       type: string;
@@ -1054,8 +1078,14 @@ export interface PrincipalMessageBlock {
     };
     [k: string]: unknown;
   };
+  /**
+   * Enter the full name of the current school principal.
+   */
   name: string;
   title: string;
+  /**
+   * Upload a clear, professional photograph of the principal.
+   */
   image: number | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1073,6 +1103,9 @@ export interface FacilitiesBlock {
    */
   description?: string | null;
   image: number | Media;
+  /**
+   * Add the important facilities available on your campus. Each facility should have an icon, title and optional description.
+   */
   facilities?:
     | {
         icon:
@@ -1106,6 +1139,9 @@ export interface GalleryBlock {
    * A short introduction describing student life and experiences.
    */
   description?: string | null;
+  /**
+   * Upload photographs showing school activities, facilities, events and student life. You can add captions to individual images.
+   */
   images?:
     | {
         image: number | Media;
@@ -1125,7 +1161,13 @@ export interface NewsEventsBlock {
   eyebrow?: string | null;
   title: string;
   description?: string | null;
+  /**
+   * Maximum number of recent news articles to display.
+   */
   newsLimit: number;
+  /**
+   * Maximum number of upcoming events to display.
+   */
   eventsLimit: number;
   newsLinkLabel?: string | null;
   eventsLinkLabel?: string | null;
@@ -1145,7 +1187,7 @@ export interface TestimonialsBlock {
    */
   description?: string | null;
   /**
-   * Maximum number of featured testimonials to display.
+   * Choose how many parent, student or alumni testimonials to display.
    */
   limit?: number | null;
   id?: string | null;
@@ -1222,6 +1264,9 @@ export interface ValuesBlock {
    * Optional introduction to the school values.
    */
   description?: string | null;
+  /**
+   * Add the principles and beliefs that guide your school. Each value has a title, icon and supporting description.
+   */
   values?:
     | {
         title: string;

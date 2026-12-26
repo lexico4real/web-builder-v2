@@ -26,11 +26,19 @@ export const Features: Block = {
     {
       name: 'features',
       type: 'array',
+      label: 'School Features',
+      labels: {
+        singular: 'Feature',
+        plural: 'Features',
+      },
       required: true,
       minRows: 1,
       maxRows: 8,
       admin: {
         initCollapsed: true,
+        description:
+          'Add the key benefits and strengths of your school. ' +
+          'Each item appears as a feature card with an icon, title and description.',
       },
       fields: [
         {

@@ -40,6 +40,10 @@ export const NewsEvents: Block = {
           min: 1,
           max: 6,
           required: true,
+          admin: {
+            width: '50%',
+            description: 'Maximum number of recent news articles to display.',
+          },
         },
         {
           name: 'eventsLimit',
@@ -49,6 +53,10 @@ export const NewsEvents: Block = {
           min: 1,
           max: 6,
           required: true,
+          admin: {
+            width: '50%',
+            description: 'Maximum number of upcoming events to display.',
+          },
         },
       ],
     },

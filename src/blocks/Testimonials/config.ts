@@ -33,7 +33,7 @@ export const Testimonials: Block = {
       min: 1,
       max: 6,
       admin: {
-        description: 'Maximum number of featured testimonials to display.',
+        description: 'Choose how many parent, student or alumni testimonials to display.',
       },
     },
   ],

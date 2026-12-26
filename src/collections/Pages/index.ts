@@ -91,6 +91,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
+              label: 'Page Sections',
               blocks: [
                 CallToAction,
                 Content,
@@ -115,6 +116,11 @@ export const Pages: CollectionConfig<'pages'> = {
               required: true,
               admin: {
                 initCollapsed: true,
+                description:
+                  'Build your school page by adding and arranging sections. ' +
+                  'Choose sections such as School Introduction, Programs, ' +
+                  'Facilities, Gallery and Testimonials. You can reorder sections ' +
+                  'to control how they appear on the website.',
               },
             },
           ],

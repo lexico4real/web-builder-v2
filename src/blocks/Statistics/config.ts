@@ -18,6 +18,12 @@ export const Statistics: Block = {
         singular: 'Statistic',
         plural: 'Statistics',
       },
+      admin: {
+        initCollapsed: true,
+        description:
+          'Add measurable school achievements and highlights. ' +
+          'Examples include years of experience, student numbers and success rates.',
+      },
       fields: [
         {
           name: 'value',

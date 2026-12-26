@@ -23,12 +23,19 @@ export const SchoolIntroduction: Block = {
       type: 'text',
       required: true,
       label: 'Title',
+      admin: {
+        description: 'Enter the main heading introducing your school.',
+      },
     },
     {
       name: 'description',
       type: 'textarea',
       required: true,
       label: 'Description',
+      admin: {
+        description:
+          'Introduce your school, its educational approach and what makes it distinctive.',
+      },
     },
     {
       name: 'image',
@@ -36,6 +43,9 @@ export const SchoolIntroduction: Block = {
       relationTo: 'media',
       required: true,
       label: 'School Image',
+      admin: {
+        description: 'Upload a high-quality photograph representing your school or campus.',
+      },
     },
     {
       name: 'enableLink',

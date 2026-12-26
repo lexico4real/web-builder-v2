@@ -33,6 +33,12 @@ export const Values: Block = {
       label: 'Core Values',
       minRows: 1,
       maxRows: 8,
+      admin: {
+        initCollapsed: true,
+        description:
+          'Add the principles and beliefs that guide your school. ' +
+          'Each value has a title, icon and supporting description.',
+      },
       fields: [
         {
           type: 'row',

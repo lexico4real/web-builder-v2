@@ -31,8 +31,18 @@ export const Gallery: Block = {
       name: 'images',
       type: 'array',
       label: 'Gallery Images',
+      labels: {
+        singular: 'Gallery Image',
+        plural: 'Gallery Images',
+      },
       minRows: 1,
       maxRows: 12,
+      admin: {
+        initCollapsed: true,
+        description:
+          'Upload photographs showing school activities, facilities, ' +
+          'events and student life. You can add captions to individual images.',
+      },
       fields: [
         {
           name: 'image',

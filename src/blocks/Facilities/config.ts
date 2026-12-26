@@ -40,6 +40,12 @@ export const Facilities: Block = {
       label: 'Facilities',
       minRows: 1,
       maxRows: 8,
+      admin: {
+        initCollapsed: true,
+        description:
+          'Add the important facilities available on your campus. ' +
+          'Each facility should have an icon, title and optional description.',
+      },
       fields: [
         {
           name: 'icon',

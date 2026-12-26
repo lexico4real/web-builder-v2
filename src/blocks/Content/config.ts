@@ -72,6 +72,9 @@ export const Content: Block = {
       type: 'array',
       admin: {
         initCollapsed: true,
+        description:
+          'Add one or more columns of formatted text. ' +
+          'Choose the width of each column and optionally attach a link.',
       },
       fields: columnFields,
     },
